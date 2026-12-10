@@ -1,0 +1,872 @@
+{
+  "appTitle": "WordPress Developer Client Interview Study Guide",
+  "version": "1.0",
+  "lastUpdated": "2026-12-10",
+  "role": "WordPress Developer (PHP, Cloudways & Cloudflare)",
+  "purpose": "Interview preparation guide designed for a mobile study app now, with a structure that can later be imported into Firebase.",
+  "studyMethod": {
+    "behavioralQuestions": "Use STAR: Situation, Task, Action, Result. Keep the situation and task brief; explain what you personally did; finish with the outcome.",
+    "workflowQuestions": "Use a clear step-by-step process. Do not force a fake STAR story when the interviewer asks how you would approach a task.",
+    "answerStyle": "Speak naturally in simple English. Be direct, honest, and specific. Avoid memorized-sounding or overly technical answers.",
+    "honestyRule": "Do not claim hands-on Cloudways experience, custom-theme-from-scratch experience, formal SEO-specialist conflict experience, or tools you have not used."
+  },
+  "candidateProfile": {
+    "experience": "Around 6 years of professional WordPress and web development experience at Sites at Scale.",
+    "strengths": [
+      "WordPress website development, maintenance, and troubleshooting across hundreds of sites",
+      "PHP, HTML, CSS, JavaScript, jQuery, and MySQL",
+      "WooCommerce and payment or checkout troubleshooting",
+      "ACF, custom post types, custom plugins, admin interfaces, search, and filtering",
+      "Elementor, Divi, WPBakery, and Gutenberg",
+      "Hosting, migrations, DNS, SSL, backups, Cloudflare, and performance troubleshooting",
+      "Technical SEO implementation",
+      "REST APIs, webhooks, Zapier, and n8n learning and workflow experience",
+      "Using AI coding tools to assist with development, debugging, and understanding unfamiliar code, followed by review and testing"
+    ],
+    "platformsUsed": [
+      "AWS EC2",
+      "AWS Lightsail",
+      "WP Engine",
+      "WP Staq",
+      "SiteGround",
+      "cPanel",
+      "Cloudflare"
+    ],
+    "honestGaps": [
+      "No direct hands-on Cloudways experience yet; familiar with hosting and migration concepts from other platforms.",
+      "Figma-to-WordPress work has mainly involved visual references, page builders, and custom styling; do not overstate custom-theme-from-scratch experience.",
+      "No confirmed formal disagreement with an SEO specialist; discuss related technical SEO implementation honestly.",
+      "Limited hands-on experience with GA4 and Google Tag Manager; no CallRail experience.",
+      "Do not claim advanced Node.js, React, or TypeScript experience."
+    ],
+    "workStyle": "Comfortable working independently, communicating progress remotely, learning unfamiliar tools, and focusing on hands-on development rather than people management.",
+    "portfolio": "https://kieren-portfolio.netlify.app"
+  },
+  "answerFrameworks": [
+    {
+      "id": "framework-star",
+      "name": "STAR method",
+      "useFor": "Behavioral questions asking about a real situation or past experience.",
+      "steps": [
+        {
+          "label": "Situation",
+          "description": "Briefly explain the context or problem."
+        },
+        {
+          "label": "Task",
+          "description": "Explain what you were responsible for."
+        },
+        {
+          "label": "Action",
+          "description": "Describe the specific steps you personally took."
+        },
+        {
+          "label": "Result",
+          "description": "Explain what improved, was completed, or was learned."
+        }
+      ],
+      "tip": "Spend most of the answer on Action. Never invent a result or claim that you did the whole team's work."
+    },
+    {
+      "id": "framework-workflow",
+      "name": "Workflow answer",
+      "useFor": "Hypothetical or process questions such as how you would build or migrate a site.",
+      "steps": [
+        "Confirm requirements and risks.",
+        "Explain the order of work.",
+        "Mention testing and validation.",
+        "Explain deployment, monitoring, and rollback where relevant."
+      ],
+      "tip": "Use practical steps and explain why they matter. Do not force a made-up STAR story."
+    }
+  ],
+  "sections": [
+    {
+      "id": "recruiter-questions",
+      "title": "The 3 recruiter-provided questions",
+      "questions": [
+        {
+          "id": "q1-figma-wordpress",
+          "priority": "highest",
+          "type": "workflow",
+          "question": "Walk me through your end-to-end workflow when converting a high-fidelity Figma mockup into a custom WordPress page. How do you approach structuring custom PHP templates and styling to ensure the page is pixel-perfect and responsive across devices, without introducing unnecessary code bloat or sacrificing Core Web Vitals?",
+          "whatTheyAssess": [
+            "Ability to translate a design into a WordPress implementation",
+            "Understanding of PHP templates, reusable components, and ACF",
+            "Responsive layout and visual accuracy",
+            "Performance awareness and avoiding unnecessary plugins or assets",
+            "Testing and quality control"
+          ],
+          "correctedAnswer": "I would start by reviewing the Figma design carefully, including the desktop and mobile layouts, typography, colors, spacing, images, and reusable sections. Then I would plan the WordPress structure and identify which parts should be dynamic and editable in the dashboard. For a custom theme, I would keep the main page template focused on the overall layout and separate reusable sections into template parts. I would use ACF for content that the client needs to update, such as headings, images, buttons, and repeated content. After building the structure, I would style it with responsive CSS using Flexbox or Grid and the required breakpoints. I would compare the page against the design at different screen sizes and adjust spacing, typography, and alignment. I would also optimize images, load only the scripts and styles needed, and avoid adding plugins for things that can be handled cleanly in the theme. Finally, I would test the page's functionality, responsiveness, browser compatibility, and Core Web Vitals before deploying it.",
+          "process": [
+            "Review the Figma file and note desktop/mobile layouts, typography, colors, spacing, images, and repeated sections.",
+            "Plan the WordPress structure and decide which content needs to be editable.",
+            "Use a page template for the overall page structure and template parts for reusable sections.",
+            "Use ACF fields or flexible content where editors need to update or arrange content.",
+            "Build the layout with clean HTML/PHP and responsive CSS using Flexbox or Grid.",
+            "Compare the browser output with the Figma design at desktop, tablet, and mobile sizes.",
+            "Optimize image sizes and formats, avoid unnecessary plugins and scripts, and load assets only where needed.",
+            "Test functionality, accessibility basics, cross-browser behavior, and Core Web Vitals before deployment."
+          ],
+          "keyTerms": [
+            {
+              "term": "Page template",
+              "meaning": "The overall page layout or structure assigned to a page."
+            },
+            {
+              "term": "Template part",
+              "meaning": "A reusable section included inside a page or theme template, such as a hero, testimonial, or CTA."
+            },
+            {
+              "term": "ACF",
+              "meaning": "Advanced Custom Fields lets administrators manage structured content in the WordPress dashboard."
+            },
+            {
+              "term": "Core Web Vitals",
+              "meaning": "Google's user-experience performance metrics, including loading, responsiveness, and visual stability."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "q1-followup-reusable",
+              "question": "How do you structure reusable PHP components or template parts?",
+              "answer": "I first identify sections that repeat across pages, such as the header, footer, hero, testimonials, service cards, or CTA sections. I build each reusable section as a separate template part so I do not have to repeat the same markup in multiple templates. Then I connect the content to ACF fields when the client needs to edit it. The template part controls the structure, while ACF provides the content. I include the template part wherever it is needed and test that it works with different content."
+            },
+            {
+              "id": "q1-followup-acf",
+              "question": "How do you use ACF with custom PHP templates?",
+              "answer": "I use ACF to give the client editable fields for content such as headings, descriptions, images, buttons, and repeated sections. In the PHP template, I retrieve those field values and display them in the right part of the layout. This keeps the design and structure controlled by the theme while allowing the client to update the content without editing code."
+            },
+            {
+              "id": "q1-followup-page-vs-part",
+              "question": "What is the difference between a page template and a template part?",
+              "answer": "A page template controls the overall layout of a page. A template part is a smaller reusable section inside that layout, such as a hero, testimonial section, or CTA. I use page templates to define the page structure and template parts to avoid repeating sections across different pages."
+            },
+            {
+              "id": "q1-followup-relationship",
+              "question": "How would you let an editor select existing testimonials for a page?",
+              "answer": "I would use an ACF Relationship field so the editor can search for and select existing testimonial posts from the dashboard. The field can return post IDs or post objects. In the template, I would loop through the selected testimonials and display them using a reusable testimonial layout. That way, the editor can choose which testimonials appear without manually copying the content."
+            },
+            {
+              "id": "q1-followup-responsive",
+              "question": "How do you make sure a design works well on mobile?",
+              "answer": "I check the mobile design separately rather than simply shrinking the desktop layout. I use responsive CSS and breakpoints to adjust columns, spacing, font sizes, image sizes, and navigation. I also test on actual browser sizes and make sure the content remains readable and easy to use."
+            },
+            {
+              "id": "q1-followup-design-difference",
+              "question": "What if the mobile design is different from the desktop design?",
+              "answer": "I would treat the mobile design as its own layout requirement. I would check which sections change order, which elements are hidden or simplified, and how the spacing and typography change. Then I would implement those differences with responsive styles or conditional markup only when necessary, and test both layouts."
+            },
+            {
+              "id": "q1-followup-pixel-perfect",
+              "question": "How do you make the page match the Figma design closely?",
+              "answer": "I use the Figma measurements and design references for spacing, font sizes, line heights, colors, image dimensions, and alignment. I compare the actual page with the design at matching screen widths, then make adjustments section by section. I also check the mobile version instead of focusing only on desktop."
+            },
+            {
+              "id": "q1-followup-bloat",
+              "question": "How do you avoid unnecessary code or plugin bloat?",
+              "answer": "I first check whether WordPress or the theme already provides what is needed. I avoid installing a plugin for a small feature that can be handled safely with a small amount of maintainable code. I also avoid loading scripts and styles on pages that do not use them, reuse components, and remove unused assets where possible. I still prefer a maintained plugin when it provides important security or complex functionality."
+            },
+            {
+              "id": "q1-followup-cwv",
+              "question": "How do you protect Core Web Vitals?",
+              "answer": "I focus on image optimization, limiting unnecessary scripts and styles, reducing heavy third-party resources, using caching appropriately, and avoiding layout shifts. I also check the page after implementation with performance tools and address the biggest issues first."
+            },
+            {
+              "id": "q1-followup-search-filter",
+              "question": "How would you build a safe search or filter feature?",
+              "answer": "I would first understand the content and filters the user needs. I would validate and sanitize incoming values, use WordPress query tools where possible, and escape output before displaying it. I would also add pagination and make sure the query only retrieves the content needed. Then I would test normal searches, empty results, unusual input, and mobile behavior."
+            },
+            {
+              "id": "q1-followup-hooks",
+              "question": "What is the difference between an action and a filter in WordPress?",
+              "answer": "An action lets me run code at a specific point in WordPress, for example when a page loads or content is saved. A filter lets me receive a value, modify it, and return the updated value. So actions are for doing something, while filters are for changing data."
+            },
+            {
+              "id": "q1-followup-security",
+              "question": "How do you approach security in custom WordPress functionality?",
+              "answer": "I validate and sanitize input, escape output, check user permissions before allowing protected actions, and use nonces for form or request verification. If I need custom database queries, I use prepared statements. I also keep WordPress, themes, and plugins updated and avoid exposing sensitive information."
+            }
+          ]
+        },
+        {
+          "id": "q2-cloudways-migration",
+          "priority": "highest",
+          "type": "workflow",
+          "question": "Describe your process for migrating a high-traffic WordPress site to Cloudways behind Cloudflare with zero downtime. Specifically, how do you handle DNS cutover, database and media synchronization, caching rules, and MX/SPF records to ensure live services—like client email—remain completely uninterrupted?",
+          "whatTheyAssess": [
+            "Migration planning and risk management",
+            "Understanding of files, databases, media, and final synchronization",
+            "DNS and Cloudflare knowledge",
+            "Email continuity",
+            "Testing, monitoring, and rollback planning",
+            "Honesty about Cloudways experience"
+          ],
+          "correctedAnswer": "I would start by reviewing the current hosting setup, the site's files and database, traffic, DNS records, SSL, email records, and any important integrations. I would take a full backup and verify that it can be used. Then I would prepare the Cloudways application and transfer the site files and database. Before changing DNS, I would test the migrated site using a temporary URL or a local hosts-file entry to check the pages, forms, login, checkout, and integrations. For a high-traffic site, I would lower the DNS TTL ahead of time if possible. Just before cutover, I would plan a final sync of new uploads and database changes. If it is an ecommerce site or another site receiving live submissions, I would use a controlled read-only or maintenance window if needed so new orders or submissions are not lost. For DNS, I would update only the website's A or CNAME record as required and leave the mail records—MX, SPF, DKIM, and DMARC—unchanged. In Cloudflare, I would configure SSL correctly, cache static assets, and bypass caching for dynamic areas such as wp-admin, login, cart, checkout, and account pages. After cutover, I would verify the site, SSL, forms, checkout, DNS, and email, monitor errors and traffic, and keep the old hosting available until everything is stable. I would aim for no noticeable downtime, but I would not promise literal zero downtime without knowing the site's traffic and application setup.",
+          "process": [
+            "Audit current host, WordPress version, PHP version, files, database, traffic, DNS, SSL, email records, and integrations.",
+            "Take and verify complete backups of the database and files.",
+            "Prepare the Cloudways server and application, domain settings, PHP configuration, and origin SSL plan.",
+            "Transfer files and database, then test using a temporary URL or hosts-file entry.",
+            "Check forms, admin login, WooCommerce, payment gateway, APIs, cron jobs, and media.",
+            "Lower DNS TTL in advance when possible.",
+            "Plan the final database and media synchronization. For sites with live orders or submissions, prevent writes during the final sync or use a migration method that safely captures new changes.",
+            "Update only the required website A or CNAME record. Preserve MX, SPF, DKIM, and DMARC records.",
+            "Configure Cloudflare SSL/TLS and cache static assets while bypassing dynamic WordPress and WooCommerce paths.",
+            "Verify website, SSL, forms, checkout, email delivery, and DNS after cutover.",
+            "Monitor logs and traffic, keep the old host available, and have a rollback plan."
+          ],
+          "keyTerms": [
+            {
+              "term": "A record",
+              "meaning": "Points a domain or subdomain to an IPv4 address."
+            },
+            {
+              "term": "CNAME",
+              "meaning": "Points one hostname to another hostname."
+            },
+            {
+              "term": "MX record",
+              "meaning": "Identifies the mail servers that receive email for a domain."
+            },
+            {
+              "term": "SPF",
+              "meaning": "A DNS TXT record that identifies which mail servers are allowed to send email for a domain."
+            },
+            {
+              "term": "DKIM",
+              "meaning": "Email authentication using a cryptographic signature."
+            },
+            {
+              "term": "DMARC",
+              "meaning": "A policy and reporting layer that builds on SPF and DKIM."
+            },
+            {
+              "term": "DNS TTL",
+              "meaning": "How long DNS resolvers may cache a record."
+            },
+            {
+              "term": "Cloudflare proxy",
+              "meaning": "Routes supported web traffic through Cloudflare for services such as CDN, WAF, and caching."
+            },
+            {
+              "term": "Full (strict)",
+              "meaning": "Cloudflare encrypts traffic to the origin and validates the origin certificate."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "q2-followup-cloudways",
+              "question": "Have you worked directly with Cloudways?",
+              "answer": "I haven't worked directly with Cloudways yet, but I've managed WordPress sites and migrations through AWS EC2, Lightsail, WP Engine, WP Staq, and SiteGround. I'm familiar with hosting, backups, DNS, SSL, and troubleshooting. I understand each platform has its own dashboard and workflow, but the underlying migration concepts are familiar to me, and I'm confident I can learn Cloudways quickly."
+            },
+            {
+              "id": "q2-followup-cloudways-cloudflare",
+              "question": "What is the difference between Cloudways and Cloudflare?",
+              "answer": "Cloudways is the hosting platform where the WordPress application runs. Cloudflare sits in front of the website and can provide DNS, CDN, SSL features, caching, and security. They do different jobs and can be used together."
+            },
+            {
+              "id": "q2-followup-dns",
+              "question": "Which DNS records would you change during the migration?",
+              "answer": "I would identify the record used for the website, usually the root domain's A record and possibly a www CNAME, and update only what is needed to point web traffic to the new host. I would not change MX or email authentication records as part of a normal web-host migration."
+            },
+            {
+              "id": "q2-followup-email",
+              "question": "How do you make sure email is not interrupted?",
+              "answer": "I would document the existing MX, SPF, DKIM, and DMARC records before the migration and make sure they remain in DNS. A website hosting move does not normally require changing mail routing. If nameservers must change, I would copy and verify all existing DNS records with the new DNS provider before switching nameservers."
+            },
+            {
+              "id": "q2-followup-nameservers",
+              "question": "Would you change the nameservers?",
+              "answer": "Not unless there is a specific reason to move DNS management. If I only need to move the website, I would prefer to update the relevant web record. If nameservers must change, I would first recreate and verify every required DNS record, including email, verification, and third-party service records."
+            },
+            {
+              "id": "q2-followup-ttl",
+              "question": "What is DNS propagation and how does TTL affect it?",
+              "answer": "DNS resolvers cache records for the period set by the TTL. Lowering the TTL ahead of a planned change can help resolvers pick up the new web address sooner. It does not guarantee every user switches instantly, so I would monitor both the new site and the old host during the transition."
+            },
+            {
+              "id": "q2-followup-woocommerce",
+              "question": "How would you avoid losing orders on a high-traffic WooCommerce site?",
+              "answer": "I would not simply restore an old database over a live site after customers have started placing orders. I would plan a controlled final sync, and if needed put the site into a short read-only or maintenance window so new orders cannot be written during the final database transfer. I would confirm the new site is receiving orders correctly before considering the migration complete."
+            },
+            {
+              "id": "q2-followup-cache",
+              "question": "What would you cache and what would you bypass in Cloudflare?",
+              "answer": "I would generally cache static assets such as images, CSS, JavaScript, and fonts. I would bypass cache for wp-admin, login, cart, checkout, account pages, and other personalized or frequently changing content. I would also review cookies and query strings so logged-in users do not receive another user's cached content."
+            },
+            {
+              "id": "q2-followup-ssl",
+              "question": "How would you configure SSL between Cloudflare and the origin?",
+              "answer": "I would make sure the origin server has a valid certificate and configure Cloudflare to use Full (strict). I would avoid Flexible SSL for a properly configured WordPress production site because it does not encrypt the connection all the way to the origin."
+            },
+            {
+              "id": "q2-followup-525",
+              "question": "What can cause a Cloudflare 525 error?",
+              "answer": "A 525 usually means Cloudflare could not complete the SSL handshake with the origin server. I would check the origin certificate, whether it is valid and correctly installed, the server's SSL configuration, and whether the origin is accepting connections from Cloudflare."
+            },
+            {
+              "id": "q2-followup-502",
+              "question": "What would you check if the site returns a 502 error?",
+              "answer": "I would check whether the origin server is responding, then review server and PHP logs, PHP-FPM or upstream services, resource usage, and recent changes. I would also check whether the issue is happening at the origin or between Cloudflare and the origin before changing settings."
+            },
+            {
+              "id": "q2-followup-rollback",
+              "question": "What is your rollback plan?",
+              "answer": "I would keep the old hosting environment intact until the new site is verified and stable. I would document the original DNS values and keep verified backups. If a critical issue appears, I would assess whether to point web traffic back to the old host, while making sure any new orders or submissions created after cutover are accounted for before switching back."
+            },
+            {
+              "id": "q2-followup-zero-downtime",
+              "question": "Can you guarantee zero downtime?",
+              "answer": "I would plan to make the transition with no noticeable downtime, but I would not promise absolute zero downtime without reviewing the application and traffic. The final database sync, DNS caching, and any live transactions all affect the migration. My priority would be to reduce risk, avoid data loss, and have a tested rollback plan."
+            }
+          ]
+        },
+        {
+          "id": "q3-seo-conflict",
+          "priority": "highest",
+          "type": "behavioral",
+          "question": "Can you share an example of a time an SEO specialist handed you technical recommendations that clashed with a design layout, a plugin functionality, or site speed? How did you diagnose the trade-offs, communicate the limitations or risks back to the team, and implement an effective solution?",
+          "whatTheyAssess": [
+            "Technical SEO understanding",
+            "Balancing SEO, UX, design, functionality, and performance",
+            "Communication and collaboration",
+            "Testing and decision-making",
+            "Ability to be honest about the exact experience"
+          ],
+          "importantHonestyNote": "A formal disagreement with an SEO specialist has not been confirmed in the user's experience. Do not invent one. Frame the answer around related technical SEO implementation and explain how you would collaborate.",
+          "correctedAnswer": "I haven't had a formal situation where an SEO specialist and I strongly disagreed, but I have handled technical SEO changes where I needed to consider the existing design, functionality, and performance. My approach is to first understand the reason behind the recommendation and what result it is meant to improve. Then I check how the change affects the page layout, user experience, plugins, and loading speed. If there is a conflict, I explain the technical limitation and suggest an alternative that still supports the SEO goal. I would test the change on staging, check the page on desktop and mobile, and review its performance before pushing it live. I think the important thing is to work toward the SEO goal without damaging the site's usability or functionality.",
+          "starBreakdown": {
+            "situation": "A technical SEO change needs to be implemented on an existing WordPress page while preserving its design and functionality.",
+            "task": "Implement the change safely and make sure it does not create a new usability or performance problem.",
+            "action": "Understand the SEO goal, review the technical impact, discuss any limitations, propose an alternative if needed, and test on staging before release.",
+            "result": "The goal is to improve technical SEO while keeping the page usable, functional, and performant. Only claim a specific result if it matches a real project."
+          },
+          "followUps": [
+            {
+              "id": "q3-followup-seo-work",
+              "question": "What technical SEO work have you personally handled?",
+              "answer": "I've handled on-page and technical SEO tasks such as meta titles and descriptions, heading structure, redirects, canonical URLs, XML sitemaps, robots.txt, indexing checks, internal links, and image optimization. I've also worked on performance issues that can affect the user experience and search performance."
+            },
+            {
+              "id": "q3-followup-clutter",
+              "question": "What if an SEO recommendation makes the page look cluttered?",
+              "answer": "I would first understand what the content is meant to achieve. Then I would look for a way to include the needed information without hurting the design, such as improving the content structure, using clear sections, or placing supporting content where it is useful to visitors. I would discuss the options with the SEO specialist rather than removing the recommendation without context."
+            },
+            {
+              "id": "q3-followup-slow-plugin",
+              "question": "What if an SEO plugin or script slows down the site?",
+              "answer": "I would identify which part is causing the slowdown instead of assuming the whole plugin is the problem. I would check what features are actually needed, whether scripts are loading site-wide unnecessarily, and whether another configuration or lighter approach can meet the same requirement. I would test performance before and after the change."
+            },
+            {
+              "id": "q3-followup-disagreement",
+              "question": "How would you handle a disagreement with an SEO specialist?",
+              "answer": "I would ask what result they are trying to achieve and explain the technical impact I am seeing. I would bring evidence from testing where possible and suggest an alternative that meets the SEO goal without creating a bigger issue for users or the site. I would keep the discussion focused on the result rather than making it personal."
+            },
+            {
+              "id": "q3-followup-cwv",
+              "question": "How do you check whether an SEO change affects performance?",
+              "answer": "I would compare the page before and after the change using the same testing conditions. I would look at loading behavior, layout shifts, responsiveness, and any new scripts or assets. I would also test the actual page on mobile and desktop and check whether the change affects the user experience."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "general-interview",
+      "title": "Other likely client interview questions",
+      "questions": [
+        {
+          "id": "gq-about-you",
+          "type": "intro",
+          "question": "Tell me about yourself.",
+          "answer": "I'm a WordPress developer with around six years of experience. In my previous role at Sites at Scale, I worked on maintaining and improving hundreds of WordPress websites. My work included building pages, custom functionality, ACF and custom post types, WooCommerce support, migrations, performance, security, and technical troubleshooting. I'm comfortable working independently and learning new tools when a project requires them. I'm now looking for a role where I can keep growing as a developer and contribute to building and maintaining reliable websites."
+        },
+        {
+          "id": "gq-responsibilities",
+          "type": "behavioral",
+          "question": "What were your main responsibilities at Sites at Scale?",
+          "answer": "I maintained and improved a large number of WordPress websites. I handled page updates and builds, custom functionality, plugin and theme troubleshooting, WooCommerce issues, migrations, DNS and SSL tasks, performance, security, and technical SEO. I also worked with other developers to investigate issues and complete tasks based on priority."
+        },
+        {
+          "id": "gq-challenge",
+          "type": "behavioral",
+          "question": "Tell me about a challenging technical issue you solved.",
+          "answer": "One example was during a large migration project involving hundreds of websites. Some sites had issues with SSL, DNS, or SMTP after migration. My responsibility was to help migrate sites and investigate problems as they came up. I checked the affected site's configuration, traced whether the issue was related to DNS, certificates, or mail settings, and worked through the fixes. It helped me become more systematic when troubleshooting because I learned to isolate the cause instead of changing several things at once."
+        },
+        {
+          "id": "gq-unfamiliar-tech",
+          "type": "behavioral",
+          "question": "Tell me about a time you had to learn an unfamiliar technology or process.",
+          "answer": "During a DNS migration, we needed to move around 300 records between AWS accounts. I had limited experience with that specific process, so I learned how to use the AWS terminal workflow to export and import the records. I followed the process carefully and checked the records after the transfer. It showed me that I can learn unfamiliar tools when I understand the goal and take the time to verify each step."
+        },
+        {
+          "id": "gq-prioritize",
+          "type": "behavioral",
+          "question": "How do you prioritize multiple tasks?",
+          "answer": "I look at urgency, business impact, and whether a task is blocking something else. For example, a payment or checkout issue would usually come before a minor content revision because it can directly affect sales. DNS or site availability issues would also be high priority. I keep track of the remaining tasks and communicate if priorities or timelines need to change."
+        },
+        {
+          "id": "gq-unclear",
+          "type": "situational",
+          "question": "How do you handle unclear requirements?",
+          "answer": "I first review what is already available, such as the task description, design, and existing site behavior. If something important is unclear, I ask focused questions before making changes. I would rather confirm the expected result early than build something based on an assumption and have to redo it later."
+        },
+        {
+          "id": "gq-quality",
+          "type": "situational",
+          "question": "How do you make sure your work is high quality?",
+          "answer": "I test the work in the areas it affects. For a page, I check desktop and mobile layouts, links, forms, and content. For a custom feature, I test normal use, empty or invalid input, and permissions where relevant. Before deploying, I review the changes and make sure they do not break other parts of the site."
+        },
+        {
+          "id": "gq-feedback",
+          "type": "behavioral",
+          "question": "How do you handle feedback or revisions?",
+          "answer": "I try to understand the reason behind the feedback and confirm what needs to change. I make the revision, test it, and share the updated result. If I see a technical risk or something that may affect another part of the site, I explain it and suggest a practical option."
+        },
+        {
+          "id": "gq-remote",
+          "type": "situational",
+          "question": "How do you work remotely and keep people updated?",
+          "answer": "I make sure I understand the task and expected result before starting. I work through the task independently, keep notes on progress or blockers, and communicate when something needs clarification or may affect the timeline. I also share the result so it can be reviewed rather than assuming the task is complete."
+        },
+        {
+          "id": "gq-why-role",
+          "type": "motivation",
+          "question": "Why are you interested in this role?",
+          "answer": "The role matches the kind of work I have been doing and want to continue improving in: WordPress development, custom functionality, performance, and technical problem-solving. I also see it as a chance to deepen my experience with the hosting and deployment side. I enjoy hands-on development and taking responsibility for making websites work well."
+        },
+        {
+          "id": "gq-learn",
+          "type": "situational",
+          "question": "What would you need to learn if you joined?",
+          "answer": "I would first learn the team's development workflow, hosting setup, deployment process, coding standards, and how the existing sites are structured. Cloudways would be one platform I would need to get familiar with directly. I already understand many of the related concepts from other hosting environments, so I would focus on learning the platform-specific workflow."
+        },
+        {
+          "id": "gq-urgent",
+          "type": "situational",
+          "question": "How do you handle an urgent production issue?",
+          "answer": "I first confirm the impact and identify what is affected, such as the whole site, checkout, forms, or a specific page. I check recent changes, logs, and the relevant hosting or plugin settings. I focus on restoring the important functionality safely, communicate the status, and then investigate the root cause so the issue does not keep happening. If a recent change caused it, I consider a safe rollback."
+        },
+        {
+          "id": "gq-ai",
+          "type": "situational",
+          "question": "How do you use AI tools in development?",
+          "answer": "I use tools such as ChatGPT and Claude to help me understand unfamiliar code, explore possible solutions, debug issues, and speed up repetitive development work. I don't rely on generated code without checking it. I review the output, make sure it fits the project, and test it before using it."
+        },
+        {
+          "id": "gq-team",
+          "type": "behavioral",
+          "question": "How do you work with other developers?",
+          "answer": "I communicate clearly about the task, what I have tried, and what I found. If an issue affects another part of the site or another developer's work, I share the details and coordinate before making a change that could cause conflicts. I am comfortable owning my tasks while also asking for input when it helps solve the problem."
+        },
+        {
+          "id": "gq-weakness",
+          "type": "reflection",
+          "question": "What is an area you are currently improving?",
+          "answer": "I'm continuing to improve my experience with custom theme development and newer hosting workflows. My strongest experience has been maintaining and extending WordPress sites across different platforms, and I'm working on becoming more confident with building cleaner custom implementations from the ground up. I learn best by applying the concepts to practical tasks."
+        }
+      ]
+    },
+    {
+      "id": "star-stories",
+      "title": "STAR stories to prepare",
+      "questions": [
+        {
+          "id": "story-migration-300",
+          "type": "star-story",
+          "question": "Tell me about your experience with a large migration project.",
+          "star": {
+            "situation": "The team was working through a large migration involving hundreds of WordPress websites.",
+            "task": "I was responsible for helping with site migrations and resolving issues that appeared during the process.",
+            "action": "I worked through the migration tasks and investigated issues involving SSL, DNS, and SMTP. I checked the affected configuration and addressed the relevant problem rather than assuming every site had the same cause.",
+            "result": "I helped move the sites forward and resolve migration issues. The project strengthened my experience with hosting changes and systematic troubleshooting."
+          },
+          "spokenAnswer": "We had a large migration project involving hundreds of WordPress websites. My role was to help with the migrations and troubleshoot issues that came up. Some sites had SSL, DNS, or SMTP problems, so I checked each site's setup and worked through the issue based on its cause. I wasn't handling the whole project alone, but I contributed to the migration work and helped resolve the problems assigned to me. It gave me more experience with hosting and production troubleshooting."
+        },
+        {
+          "id": "story-aws-dns",
+          "type": "star-story",
+          "question": "Tell me about a time you learned something unfamiliar to complete a task.",
+          "star": {
+            "situation": "The team needed to transfer around 300 DNS records between AWS accounts.",
+            "task": "I needed to help move the records even though I had limited experience with that specific AWS process.",
+            "action": "I learned the AWS terminal workflow, exported the records, followed the import process, and checked the records after the transfer.",
+            "result": "The records were transferred, and I gained confidence learning unfamiliar technical workflows."
+          },
+          "spokenAnswer": "We needed to move around 300 DNS records between AWS accounts. I had limited experience with that exact process, so I learned how to use the AWS terminal workflow to export and import the records. I followed the steps carefully and checked the records after the transfer. We were able to move the records, and it showed me that I can pick up an unfamiliar tool when I understand the goal and verify the work."
+        },
+        {
+          "id": "story-fcsi",
+          "type": "star-story",
+          "question": "Tell me about a custom WordPress feature you built.",
+          "star": {
+            "situation": "The FCSI APD website needed a searchable member directory.",
+            "task": "I needed to build functionality that allowed the site to manage and display member information.",
+            "action": "I created a custom WordPress plugin using ACF and custom post types, with an admin interface and front-end search and print functionality.",
+            "result": "The site had a directory that administrators could manage and visitors could search."
+          },
+          "spokenAnswer": "One example is the Find a Member directory for FCSI APD. The site needed a way to manage member information and let visitors search the directory. I built a custom plugin using ACF and custom post types, added an admin interface, and created the front-end search and print functionality. It gave the team a more structured way to manage the directory and made the information easier for visitors to find."
+        },
+        {
+          "id": "story-sso",
+          "type": "star-story",
+          "question": "Tell me about a tool or improvement you created for your team.",
+          "star": {
+            "situation": "Developers needed a safer way to access and work across many WordPress sites without sharing credentials.",
+            "task": "I worked on an internal tool to improve access and visibility.",
+            "action": "I built an internal SSO and annotation application with controlled access and activity logging.",
+            "result": "It provided a more organized way to access sites and monitor activity."
+          },
+          "spokenAnswer": "We needed a safer way for developers to access and work across many WordPress sites without sharing credentials. I built an internal SSO and annotation tool that provided controlled access and activity logging. It gave the team a more organized way to access sites and improved visibility into activity."
+        },
+        {
+          "id": "story-emurun",
+          "type": "star-story",
+          "question": "Tell me about a website rebuild or redesign you worked on.",
+          "star": {
+            "situation": "The Emurun website needed to be rebuilt from its existing WPBakery setup into Divi.",
+            "task": "I needed to rebuild the page layouts while retaining important existing content and functionality.",
+            "action": "I recreated reusable sections in Divi, migrated the custom post type content, and made sure the dynamic booking calendar continued to work.",
+            "result": "The site was rebuilt in Divi while keeping the existing booking functionality."
+          },
+          "spokenAnswer": "I worked on rebuilding the Emurun website from WPBakery into Divi. My task was to recreate the layouts while keeping the important content and functionality. I built reusable sections in Divi, migrated the custom post type content, and checked that the dynamic booking calendar continued to work. The site was moved to the new builder without losing that key functionality."
+        },
+        {
+          "id": "story-cube-gym",
+          "type": "star-story",
+          "question": "Tell me about a landing page you built from a design reference.",
+          "star": {
+            "situation": "The Cube Gym needed a 10-day trial landing page based on a visual mockup.",
+            "task": "I needed to create the page in WordPress and make it match the reference.",
+            "action": "I built the page using WPBakery and used AI-assisted coding to help with parts of the implementation, then reviewed and tested the result.",
+            "result": "The landing page was delivered in WordPress based on the supplied visual direction."
+          },
+          "spokenAnswer": "I worked on a 10-day trial landing page for The Cube Gym based on a visual mockup. I built it in WordPress using WPBakery and used AI-assisted coding to help with parts of the implementation. I reviewed the output and tested the page before it was delivered. It was a practical example of turning a design reference into a working landing page."
+        }
+      ]
+    },
+    {
+      "id": "technical-quick-review",
+      "title": "Technical concepts to review",
+      "questions": [
+        {
+          "id": "tq-wp-query",
+          "type": "concept",
+          "question": "What is WP_Query?",
+          "answer": "WP_Query is WordPress's query class for retrieving posts based on criteria such as post type, category, custom fields, search terms, and pagination. I use it when I need to display a specific set of WordPress content in a custom template."
+        },
+        {
+          "id": "tq-acf-relationship",
+          "type": "concept",
+          "question": "What is an ACF Relationship field?",
+          "answer": "It lets an editor select existing posts or custom post type entries and relate them to another page or post. The selected values can be returned as IDs or post objects, which the template can loop through and display."
+        },
+        {
+          "id": "tq-sanitize-escape",
+          "type": "concept",
+          "question": "What is the difference between sanitizing and escaping?",
+          "answer": "Sanitizing cleans or validates input when it enters the system. Escaping makes data safe for the context where it is displayed, such as HTML or an attribute. I use both because input handling and safe output are different steps."
+        },
+        {
+          "id": "tq-nonce",
+          "type": "concept",
+          "question": "What is a WordPress nonce used for?",
+          "answer": "A nonce helps verify that a form or request came through an expected flow and helps protect against CSRF attacks. It does not replace checking the user's permissions."
+        },
+        {
+          "id": "tq-capability",
+          "type": "concept",
+          "question": "Why check user capabilities?",
+          "answer": "A capability check makes sure the current user is allowed to perform the action, such as editing a post or changing settings. A valid nonce alone does not prove that the user has permission."
+        },
+        {
+          "id": "tq-prepared",
+          "type": "concept",
+          "question": "Why use prepared statements for custom SQL?",
+          "answer": "Prepared statements separate query structure from user-supplied values, which helps protect custom database queries from SQL injection. In WordPress, I would use the appropriate $wpdb preparation methods."
+        },
+        {
+          "id": "tq-template-hierarchy",
+          "type": "concept",
+          "question": "What is the WordPress template hierarchy?",
+          "answer": "It is the set of rules WordPress uses to decide which theme template file should render a particular type of page or content. WordPress checks for the most specific matching template and falls back to more general templates."
+        },
+        {
+          "id": "tq-child-theme",
+          "type": "concept",
+          "question": "Why use a child theme?",
+          "answer": "A child theme lets you customize a parent theme while keeping the customizations separate from the parent theme's files. This makes parent theme updates safer because they are less likely to overwrite the custom work."
+        },
+        {
+          "id": "tq-cloudflare",
+          "type": "concept",
+          "question": "What does Cloudflare do?",
+          "answer": "Cloudflare can manage DNS and sit in front of a website to provide services such as CDN, caching, SSL/TLS features, and security protections. It does not replace the hosting server where WordPress runs."
+        },
+        {
+          "id": "tq-ssl-modes",
+          "type": "concept",
+          "question": "What is the difference between Flexible, Full, and Full (strict) SSL modes?",
+          "answer": "Flexible encrypts the visitor-to-Cloudflare connection but not the Cloudflare-to-origin connection. Full encrypts both connections but does not validate the origin certificate in the same way as strict. Full (strict) encrypts both connections and validates the origin certificate, so it is generally the preferred setup when the origin has a valid certificate."
+        },
+        {
+          "id": "tq-cache",
+          "type": "concept",
+          "question": "What is the difference between browser cache, page cache, and CDN cache?",
+          "answer": "Browser cache stores assets on the visitor's device. Page cache stores a generated page so WordPress does not need to build it on every request. CDN cache stores copies of eligible content at edge locations closer to visitors. Each needs rules that account for dynamic or personalized content."
+        },
+        {
+          "id": "tq-cwv",
+          "type": "concept",
+          "question": "What are the Core Web Vitals?",
+          "answer": "They are Google's user experience metrics. The main metrics are Largest Contentful Paint for loading, Interaction to Next Paint for responsiveness, and Cumulative Layout Shift for visual stability."
+        },
+        {
+          "id": "tq-dns",
+          "type": "concept",
+          "question": "What is the difference between A, CNAME, MX, and TXT records?",
+          "answer": "An A record points a hostname to an IPv4 address. A CNAME points a hostname to another hostname. An MX record identifies mail servers. TXT records store text-based information such as SPF policies and domain verification."
+        },
+        {
+          "id": "tq-redirect-canonical",
+          "type": "concept",
+          "question": "What is the difference between a redirect and a canonical URL?",
+          "answer": "A redirect sends a visitor and search engine from one URL to another. A canonical tag tells search engines which URL should be treated as the preferred version when similar or duplicate pages exist. A canonical does not redirect the visitor."
+        },
+        {
+          "id": "tq-optimize-slow-website",
+          "type": "workflow",
+          "question": "How do you optimize a slow WordPress website?",
+          "answer": "I would start by identifying what is making the website slow instead of immediately installing another optimization plugin. I would check the site's performance using tools like PageSpeed Insights or GTmetrix and review the hosting resources, page loading behavior, images, plugins, scripts, and database. I would optimize large images, review unnecessary plugins, reduce unused CSS and JavaScript, configure caching, and check whether the hosting server has enough resources. I would also check whether third-party scripts are affecting loading time. After making changes, I would test the site again and compare the results to make sure performance has improved without breaking any functionality.",
+          "process": [
+            "Check the website using PageSpeed Insights, GTmetrix, or similar tools.",
+            "Identify whether the issue is related to the server, database, images, CSS, JavaScript, plugins, or third-party scripts.",
+            "Check hosting resources and server response time.",
+            "Compress and properly size images; use modern formats such as WebP when appropriate.",
+            "Review plugins and remove unnecessary or poorly performing ones.",
+            "Optimize CSS and JavaScript and avoid loading unnecessary assets.",
+            "Configure page caching, browser caching, and CDN caching where appropriate.",
+            "Review database performance and clean up unnecessary data when needed.",
+            "Test the website again and compare performance before and after optimization.",
+            "Check that forms, checkout, dynamic content, and other functionality still work."
+          ],
+          "keyTerms": [
+            {
+              "term": "TTFB",
+              "meaning": "Time to First Byte. Measures how long it takes for the browser to receive the first byte from the server."
+            },
+            {
+              "term": "Caching",
+              "meaning": "Stores reusable content so the server does not need to generate everything again for every request."
+            },
+            {
+              "term": "LCP",
+              "meaning": "Largest Contentful Paint. Measures how quickly the main visible content loads."
+            },
+            {
+              "term": "INP",
+              "meaning": "Interaction to Next Paint. Measures how responsive a page is to user interactions."
+            },
+            {
+              "term": "CLS",
+              "meaning": "Cumulative Layout Shift. Measures unexpected movement of page elements."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "tq-slow-plugin",
+              "question": "How do you identify whether a plugin is slowing down a WordPress website?",
+              "answer": "I would review the site's performance and check whether a particular plugin is adding heavy scripts, database queries, or external requests. I could test this on staging by temporarily disabling plugins one at a time or using a profiling tool, while checking whether the loading time changes. I would also check whether the plugin is loading assets on pages where they are not needed. Before removing anything, I would confirm that the site does not depend on that functionality."
+            },
+            {
+              "id": "tq-caching",
+              "question": "What caching methods would you use to improve WordPress performance?",
+              "answer": "I would consider page caching, browser caching, and CDN caching. Page caching reduces the need for WordPress to generate the same page repeatedly. Browser caching allows visitors to reuse static files stored on their devices. A CDN can serve static assets from locations closer to visitors. I would configure the rules carefully so dynamic content, logged-in users, and WooCommerce checkout pages are not cached incorrectly."
+            },
+            {
+              "id": "tq-slow-hosting",
+              "question": "What would you check if a website is still slow after optimizing images and caching?",
+              "answer": "I would look beyond the front-end and check the server response time, hosting resources, PHP errors, database queries, and third-party requests. I would also check whether a plugin or theme is performing expensive operations. If the server is consistently running out of resources, I would review the hosting configuration and discuss whether the site needs more resources or a different setup."
+            }
+          ]
+        },
+        {
+          "id": "tq-one-page-slow",
+          "type": "workflow",
+          "question": "What would you do if only one page on a WordPress website takes a long time to load while the other pages are fast?",
+          "answer": "If only one page is slow, I would compare it with a page that loads normally and identify what is different. I would check the content on that page, including large images, videos, embedded content, forms, custom queries, and third-party scripts. If it uses a custom post type or dynamic listing, I would also review how the content is being retrieved from the database. I would use browser developer tools and a performance testing tool to identify which resource or request is taking the longest. Once I find the cause, I would optimize that specific part and test the page again without affecting the rest of the website.",
+          "process": [
+            "Confirm that the issue affects only one page and reproduce it.",
+            "Compare the slow page with a page that loads normally.",
+            "Inspect the browser Network tab to identify slow requests and large resources.",
+            "Check large images, videos, embedded content, forms, and third-party scripts.",
+            "Review custom queries, ACF fields, custom post types, and dynamic listing functionality.",
+            "Check whether a page-specific plugin or script is causing the delay.",
+            "Review server logs and database performance if the delay appears to come from the backend.",
+            "Fix the identified issue and test the page again.",
+            "Verify that other pages and existing functionality remain unaffected."
+          ],
+          "keyTerms": [
+            {
+              "term": "Network tab",
+              "meaning": "A browser developer tools panel that shows requests, loading times, response sizes, and status codes."
+            },
+            {
+              "term": "Waterfall",
+              "meaning": "A timeline showing when individual page resources start and finish loading."
+            },
+            {
+              "term": "Database query",
+              "meaning": "A request to retrieve or modify information stored in the database."
+            },
+            {
+              "term": "Third-party request",
+              "meaning": "A request made to an external service, such as an embedded video, tracking script, or external API."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "tq-slow-page-network",
+              "question": "How would you use the browser Network tab to troubleshoot a slow page?",
+              "answer": "I would open the Network tab, reload the page, and check which requests take the longest. I would look for large files, slow API requests, scripts, images, and requests returning errors. The waterfall helps me understand whether the delay is coming from the server response or from resources loading afterward."
+            },
+            {
+              "id": "tq-slow-page-database",
+              "question": "What if the slow page contains a custom post type listing?",
+              "answer": "I would review how the listing retrieves its content. I would check the query conditions, whether unnecessary fields or posts are being retrieved, and whether pagination is being used. I would also check for expensive custom field queries or repeated database requests. I would try to retrieve only the content needed for that page."
+            },
+            {
+              "id": "tq-slow-page-api",
+              "question": "What if the page is waiting for an external API?",
+              "answer": "I would inspect the API request and check its response time, response size, and whether it is returning errors. If the external service is slow, I would consider whether the response can be cached, loaded asynchronously, or handled in a way that does not block the entire page. I would also check whether the integration has a timeout and proper error handling."
+            }
+          ]
+        },
+        {
+          "id": "tq-status-codes",
+          "type": "concept",
+          "question": "What are HTTP status codes, and how do you troubleshoot common status codes on a WordPress website?",
+          "answer": "HTTP status codes tell us what happened when a browser or client requested a resource from a server. I usually start by identifying the status code and checking whether the issue comes from WordPress, the hosting server, Cloudflare, or an external service. I review the URL, server logs, recent changes, and browser Network tab before making changes. For example, a 404 means the resource was not found, while a 500 indicates an internal server error. The status code helps narrow down where to investigate.",
+          "keyTerms": [
+            {
+              "term": "2xx",
+              "meaning": "Successful responses."
+            },
+            {
+              "term": "3xx",
+              "meaning": "Redirection responses."
+            },
+            {
+              "term": "4xx",
+              "meaning": "Client-side request errors."
+            },
+            {
+              "term": "5xx",
+              "meaning": "Server-side or upstream errors."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "tq-status-200",
+              "question": "What does HTTP 200 mean?",
+              "answer": "HTTP 200 means the request was successful. The server successfully processed the request and returned the requested resource."
+            },
+            {
+              "id": "tq-status-301-302",
+              "question": "What is the difference between a 301 and a 302 redirect?",
+              "answer": "A 301 is a permanent redirect, meaning the resource has permanently moved to another URL. A 302 is a temporary redirect, meaning the original URL is expected to be used again. I would choose the redirect based on whether the move is permanent or temporary."
+            },
+            {
+              "id": "tq-status-400",
+              "question": "What does HTTP 400 mean?",
+              "answer": "A 400 Bad Request means the server cannot process the request because the request is invalid or malformed. I would check the request data, URL, parameters, and any custom form or API handling."
+            },
+            {
+              "id": "tq-status-401",
+              "question": "What does HTTP 401 mean?",
+              "answer": "A 401 Unauthorized response means authentication is required or the supplied authentication is invalid. I would check login credentials, authentication tokens, or API access settings."
+            },
+            {
+              "id": "tq-status-403",
+              "question": "What does HTTP 403 mean?",
+              "answer": "A 403 Forbidden response means the server understood the request but is refusing access. I would check user permissions, file permissions, security plugins, firewall rules, and Cloudflare security settings."
+            },
+            {
+              "id": "tq-status-404",
+              "question": "What does HTTP 404 mean, and how would you fix it in WordPress?",
+              "answer": "A 404 means the requested page or resource cannot be found. In WordPress, I would check whether the page exists, whether its URL or slug changed, and whether a redirect is needed. I would also check the permalink settings and rewrite rules. If the page was permanently moved, I would add an appropriate 301 redirect."
+            },
+            {
+              "id": "tq-status-429",
+              "question": "What does HTTP 429 mean?",
+              "answer": "A 429 Too Many Requests response means the client has sent too many requests within a certain period. I would check rate limits, API usage, security rules, and whether a bot or integration is sending repeated requests."
+            },
+            {
+              "id": "tq-status-500",
+              "question": "What does HTTP 500 mean, and how would you troubleshoot it?",
+              "answer": "A 500 Internal Server Error means something went wrong while the server was processing the request. In WordPress, I would check the PHP error logs, recent plugin or theme changes, PHP version compatibility, memory limits, and server configuration. I would try to isolate the cause on staging where possible before applying a fix to production."
+            },
+            {
+              "id": "tq-status-502",
+              "question": "What does HTTP 502 mean?",
+              "answer": "A 502 Bad Gateway usually means a server acting as a gateway or proxy received an invalid response from an upstream server. I would check whether the origin server is responding, review server and PHP logs, check PHP-FPM or upstream services, and inspect resource usage. If Cloudflare is involved, I would also check whether the error is happening at the origin or between Cloudflare and the origin."
+            },
+            {
+              "id": "tq-status-503",
+              "question": "What does HTTP 503 mean?",
+              "answer": "A 503 Service Unavailable response means the server is temporarily unable to handle the request. This can happen because of maintenance, high server load, resource limits, or an unavailable service. I would check server resources, maintenance settings, application logs, and hosting status."
+            },
+            {
+              "id": "tq-status-504",
+              "question": "What does HTTP 504 mean?",
+              "answer": "A 504 Gateway Timeout means a gateway or proxy did not receive a response from an upstream server within the expected time. I would check server response time, slow PHP processes, database queries, external API requests, and server resource limits."
+            },
+            {
+              "id": "tq-status-cloudflare-520",
+              "question": "What does Cloudflare error 520 mean?",
+              "answer": "Cloudflare 520 means the origin server returned an unexpected or empty response. I would check the origin server logs, application errors, firewall rules, and whether the server is closing connections unexpectedly."
+            },
+            {
+              "id": "tq-status-cloudflare-521",
+              "question": "What does Cloudflare error 521 mean?",
+              "answer": "Cloudflare 521 means the origin web server is refusing connections from Cloudflare. I would check whether the origin server is running, whether the firewall is blocking Cloudflare IP addresses, and whether the web server is accepting connections on the expected port."
+            },
+            {
+              "id": "tq-status-cloudflare-522",
+              "question": "What does Cloudflare error 522 mean?",
+              "answer": "Cloudflare 522 means Cloudflare timed out while trying to connect to the origin server. I would check server availability, network connectivity, firewall rules, and whether the origin server is overloaded or taking too long to respond."
+            },
+            {
+              "id": "tq-status-cloudflare-524",
+              "question": "What does Cloudflare error 524 mean?",
+              "answer": "Cloudflare 524 means Cloudflare successfully connected to the origin server, but the origin took too long to send a response. I would investigate slow database queries, long-running PHP processes, external API calls, and server resource usage."
+            },
+            {
+              "id": "tq-status-cloudflare-525",
+              "question": "What does Cloudflare error 525 mean?",
+              "answer": "Cloudflare 525 means the SSL handshake between Cloudflare and the origin server failed. I would check whether the origin certificate is valid and correctly installed, and review the server's SSL configuration."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "studyChecklist": [
+    "Practice the three recruiter-provided questions out loud.",
+    "Practice each answer without reading, then check whether the main points are covered.",
+    "Prepare at least three STAR stories: large migration, learning AWS DNS workflow, and custom directory plugin.",
+    "Be ready to explain Cloudways honestly and connect it to hosting platforms already used.",
+    "Review email DNS records: MX, SPF, DKIM, and DMARC.",
+    "Review Cloudflare cache bypass rules for WordPress and WooCommerce.",
+    "Review page templates, template parts, ACF, WP_Query, and safe input/output handling.",
+    "Prepare two questions to ask the client about their workflow, hosting setup, and expectations."
+  ],
+  "questionsToAskClient": [
+    "How is the WordPress code currently organized, and do you use a custom theme or a page builder for most projects?",
+    "What does your current hosting and deployment workflow look like with Cloudways and Cloudflare?",
+    "How do you handle code reviews, staging, and production releases?",
+    "What would you want the person in this role to focus on during the first 30 to 60 days?"
+  ],
+  "lastReminder": "Do not memorize every word. Learn the process and key points, then answer naturally. If you have not done something directly, say so and connect it to related experience you do have."
+}
