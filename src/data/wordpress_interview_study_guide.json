@@ -848,10 +848,192 @@
               "answer": "Cloudflare 525 means the SSL handshake between Cloudflare and the origin server failed. I would check whether the origin certificate is valid and correctly installed, and review the server's SSL configuration."
             }
           ]
+        },
+        {
+          "id": "tq-white-screen",
+          "type": "workflow",
+          "question": "What would you do if a WordPress website displays a completely blank white page?",
+          "answer": "I would first check whether the issue affects the entire website or only specific pages. A white screen can be caused by a PHP fatal error, a plugin or theme conflict, memory limits, or a recent code change. I would check the PHP error logs and WordPress debug logs to identify the actual error. If the issue started after a recent update, I would investigate that change. I would also test by disabling plugins or switching to a default theme, preferably on staging. Once I identify the cause, I would apply the fix, test the affected pages, and monitor the website.",
+          "process": [
+            "Check whether the entire website or only certain pages are affected.",
+            "Check PHP error logs and WordPress debug logs.",
+            "Review recent plugin, theme, or code changes.",
+            "Test for plugin or theme conflicts, preferably on staging.",
+            "Check PHP memory limits and server resources.",
+            "Fix the cause, test the website, and monitor it."
+          ],
+          "keyTerms": [
+            {
+              "term": "White Screen of Death",
+              "meaning": "A blank white page in WordPress usually caused by a PHP fatal error or exhausted PHP memory with error display turned off."
+            },
+            {
+              "term": "PHP fatal error",
+              "meaning": "A critical PHP runtime error that stops script execution immediately."
+            },
+            {
+              "term": "Error logs",
+              "meaning": "Server PHP logs or WordPress debug logs that record errors and stack traces."
+            },
+            {
+              "term": "Plugin conflict",
+              "meaning": "An incompatibility or error caused by a plugin update or two plugins interacting badly."
+            },
+            {
+              "term": "Theme conflict",
+              "meaning": "An error or incompatibility triggered by active theme code or templates."
+            },
+            {
+              "term": "WP_DEBUG",
+              "meaning": "A WordPress configuration constant in wp-config.php that enables PHP error and warning logging."
+            },
+            {
+              "term": "PHP memory limit",
+              "meaning": "The maximum amount of memory a PHP process can allocate before failing."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "tq-white-screen-sftp",
+              "question": "How would you troubleshoot a white screen if you cannot access the WordPress dashboard?",
+              "answer": "I would use the hosting control panel or SFTP to access the website files, check the error logs, and temporarily disable plugins by renaming the plugins folder. If needed, I would switch the theme using the database or file access. I would make changes carefully and keep a backup before modifying anything."
+            },
+            {
+              "id": "tq-white-screen-debug",
+              "question": "What is the WordPress debug mode?",
+              "answer": "WP_DEBUG is a WordPress setting that helps developers identify PHP errors and warnings. I can enable it in the wp-config.php file, preferably on staging or temporarily in a controlled production troubleshooting situation. I would avoid displaying errors publicly on a live website."
+            }
+          ]
+        },
+        {
+          "id": "tq-critical-error",
+          "type": "workflow",
+          "question": "What would you do if a WordPress website displays the message 'There has been a critical error on this website'?",
+          "answer": "I would treat it as a possible PHP fatal error. First, I would check whether the issue affects the whole website or a specific page. Then I would check the WordPress recovery email, PHP error logs, and debug logs for the error details. I would review recent plugin, theme, or code changes and test for conflicts. If the dashboard is inaccessible, I would use SFTP or the hosting file manager to disable the suspected plugin or theme temporarily. After identifying the cause, I would apply the fix, test the website, and confirm that the issue does not return.",
+          "process": [
+            "Check the affected pages and confirm the scope of the issue.",
+            "Check the WordPress recovery email for details.",
+            "Review PHP and WordPress debug logs.",
+            "Identify recent plugin, theme, or custom-code changes.",
+            "Use staging, SFTP, or the hosting file manager if dashboard access is unavailable.",
+            "Fix the cause and test the website before considering the issue resolved."
+          ],
+          "keyTerms": [
+            {
+              "term": "PHP fatal error",
+              "meaning": "A critical PHP runtime error that halts page generation and triggers WordPress's fatal error handler."
+            },
+            {
+              "term": "WordPress recovery mode",
+              "meaning": "Built-in WordPress mode that pauses a failing plugin or theme so an administrator can log in safely."
+            },
+            {
+              "term": "Recovery email",
+              "meaning": "Automated email sent to the site administrator with error details and a recovery mode login link."
+            },
+            {
+              "term": "Error logs",
+              "meaning": "Server PHP logs and WordPress debug.log files showing the exact file, line, and error message."
+            },
+            {
+              "term": "Plugin conflict",
+              "meaning": "An incompatibility or fatal error caused by a plugin."
+            },
+            {
+              "term": "Theme conflict",
+              "meaning": "An incompatibility or fatal error caused by theme code."
+            },
+            {
+              "term": "SFTP",
+              "meaning": "Secure File Transfer Protocol used to access and manage server files when wp-admin is unavailable."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "tq-critical-error-wp-admin",
+              "question": "What if you cannot access wp-admin because of the critical error?",
+              "answer": "I would access the website through SFTP or the hosting file manager. I could temporarily rename the suspected plugin folder to deactivate it, then check whether the website loads. I would also review the error logs to confirm the cause instead of disabling plugins randomly."
+            },
+            {
+              "id": "tq-critical-error-plugins",
+              "question": "Would you immediately deactivate all plugins?",
+              "answer": "Not as my first step on a live website. I would check the logs and identify the likely cause first. If I need to test plugin conflicts, I would preferably use staging. If the live site is down, I would take the safest controlled action to restore it while keeping track of the changes."
+            }
+          ]
+        },
+        {
+          "id": "tq-too-many-redirects",
+          "type": "workflow",
+          "question": "What would you do if a WordPress website shows a 'Too Many Redirects' error?",
+          "answer": "I would first check the website's redirect chain to understand where the loop is happening. Common causes include conflicting HTTP and HTTPS settings, incorrect WordPress Address and Site Address values, Cloudflare SSL settings, or redirect rules in a plugin or the .htaccess file. I would check the WordPress URL settings, hosting SSL configuration, Cloudflare settings, and any redirect plugins or server rules. I would make one change at a time, clear the relevant caches, and test the website in a private browser window. I would also check that the final destination loads correctly without creating another redirect.",
+          "process": [
+            "Check the redirect chain using browser developer tools or a redirect checker.",
+            "Confirm that WordPress Address and Site Address use the correct URL.",
+            "Check the origin server SSL certificate and HTTPS configuration.",
+            "Review Cloudflare SSL mode and avoid conflicting redirect rules.",
+            "Check .htaccess, server configuration, and redirect plugins.",
+            "Fix conflicting rules, clear caches, and test the website again."
+          ],
+          "keyTerms": [
+            {
+              "term": "Redirect loop",
+              "meaning": "A cycle where URLs redirect back and forth indefinitely until the browser aborts."
+            },
+            {
+              "term": "301 redirect",
+              "meaning": "Permanent HTTP redirect cached aggressively by browsers and search engines."
+            },
+            {
+              "term": "302 redirect",
+              "meaning": "Temporary HTTP redirect indicating the original URL will be used again."
+            },
+            {
+              "term": "HTTP",
+              "meaning": "Unencrypted web protocol over port 80."
+            },
+            {
+              "term": "HTTPS",
+              "meaning": "Encrypted web protocol using TLS/SSL."
+            },
+            {
+              "term": "WordPress Address",
+              "meaning": "The URL where WordPress core files live (WP_SITEURL)."
+            },
+            {
+              "term": "Site Address",
+              "meaning": "The public URL visitors type to reach the site (WP_HOME)."
+            },
+            {
+              "term": ".htaccess",
+              "meaning": "Apache directory-level configuration file often containing WordPress permalinks and custom redirect rules."
+            },
+            {
+              "term": "Cloudflare SSL mode",
+              "meaning": "Setting (Flexible, Full, Full strict) controlling encryption between Cloudflare and the origin server."
+            }
+          ],
+          "followUps": [
+            {
+              "id": "tq-redirects-cloudflare",
+              "question": "What can cause a redirect loop between Cloudflare and the origin server?",
+              "answer": "One common cause is a mismatch between Cloudflare's SSL mode and the origin server's HTTPS configuration. For example, Flexible SSL can cause a loop if the origin server redirects every HTTP request to HTTPS. I would check the origin certificate and configure Full or Full (strict) when the origin supports valid HTTPS."
+            },
+            {
+              "id": "tq-redirects-wordpress",
+              "question": "What would you check in WordPress?",
+              "answer": "I would check the WordPress Address and Site Address under Settings > General, or their values in wp-config.php or the database if the dashboard is unavailable. I would also check redirect plugins and any custom redirect code."
+            },
+            {
+              "id": "tq-redirects-htaccess",
+              "question": "Would you delete the .htaccess file immediately?",
+              "answer": "No. I would back it up and inspect its redirect rules first. If I suspect the file is causing the loop, I would test a clean WordPress rewrite configuration on staging or carefully restore the standard rules, then verify the website."
+            }
+          ]
         }
       ]
     }
   ],
+  
   "studyChecklist": [
     "Practice the three recruiter-provided questions out loud.",
     "Practice each answer without reading, then check whether the main points are covered.",

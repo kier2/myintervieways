@@ -52,6 +52,15 @@ const CONCEPT_SYNONYMS: Record<string, string[]> = {
   "waterfall": ["waterfall", "timeline", "request timing"],
   "database query": ["database", "query", "queries", "wpdb", "sql"],
   "third-party request": ["third-party", "external api", "external script", "embed"],
+  "php fatal error": ["fatal error", "php error", "critical error", "white screen"],
+  "error logs": ["error log", "error logs", "debug.log", "php log", "debug log"],
+  "wp_debug": ["wp_debug", "debug mode", "wp-config"],
+  "php memory limit": ["memory limit", "memory_limit", "exhausted"],
+  "sftp": ["sftp", "ftp", "file manager", "rename"],
+  "recovery mode": ["recovery mode", "recovery email"],
+  "redirect loop": ["redirect loop", "too many redirects", "redirect chain"],
+  "wordpress address": ["wordpress address", "site address", "wp_home", "wp_siteurl", "settings > general"],
+  ".htaccess": [".htaccess", "rewrite rules"],
 };
 
 function normalizeText(text: string): string {
